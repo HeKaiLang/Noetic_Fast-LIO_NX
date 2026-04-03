@@ -13,10 +13,7 @@ sudo nmcli dec wifi connect "WiFi名字" password "密码"
 export http_proxy="http://192.168.1.106:7897"
 export https_proxy="http://192.168.1.106:7897"
 ```
-Dockerfile写为：
-~~~
-
-~~~
+Dockerfile已经给出
 
 
 然后运行：

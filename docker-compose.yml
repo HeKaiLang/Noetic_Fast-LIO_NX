@@ -1,0 +1,20 @@
+version: '3.3'
+
+services:
+  fastlio:
+    image: fast-lio-nx:v1.0
+    container_name: fast_lio_runner
+    network_mode: "host"       # 必须使用 host 模式才能接收雷达 UDP 包
+    privileged: true           # 给予访问底层硬件权限
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix  # 映射 X11 显示接口
+      - /dev:/dev                      # 映射硬件设备
+      - /home/kl2/kl2_noetic/workspace:/root/ws            # (可选) 映射数据文件夹，方便把录好的包传进去
+    environment:
+      - DISPLAY=${DISPLAY}             # 传递显示环境变量
+      - QT_X11_NO_MITSHM=1             # 解决一些 QT 显示报错
+      - ROS_MASTER_URI=http://192.168.1.115:11311
+      - ROS_IP=192.168.1.115
+    stdin_open: true                   # 保持标准输入打开 (等同于 -i)
+    tty: true                         # 分配一个伪终端 (等同于 -t)
+    command: /bin/bash                # 启动后直接进入命令行
